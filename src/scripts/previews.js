@@ -1,16 +1,16 @@
 import fs from "fs/promises";
 
 async function downloadImages() {
-  await fs.mkdir("src/assets/previews", { recursive: true });
+  await fs.mkdir("public/covers", { recursive: true });
 
   const images = [
     {
       url: "https://marcoslopezm.github.io/SS/full.webp",
-      path: "src/assets/previews/full-notes.webp",
+      path: "public/covers/full-notes.webp",
     },
     {
       url: "https://marcoslopezm.github.io/Tesis-Licenciatura/full.webp",
-      path: "src/assets/previews/full-thesis.webp",
+      path: "public/covers/full-thesis.webp",
     },
   ];
 
