@@ -1,7 +1,6 @@
 ---
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
-import "../styles/global.css";
+// import Nav from "../components/Nav.astro";
+// import Footer from "../components/Footer.astro";
 
 interface Props {
   title: string;
@@ -11,27 +10,60 @@ const { title, description = "Personal site" } = Astro.props;
 const name = "Marcos López Merino";
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
+    <meta name="description" content={description} />
     <title>{name} | {title}</title>
   </head>
-  <body class="flex min-h-screen flex-col font-sans text-white">
-    <Nav />
-    <main class="mx-auto w-full max-w-4xl flex-1 px-6 py-12">
-      <div>
-        <slot />
-      </div>
-    </main>
-    <Footer />
+
+  <body>
+    <slot />
   </body>
+
+  <style is:global>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Epilogue", sans-serif;
+    }
+
+    h1 {
+      weight: 700;
+      font-size: 44px;
+      margin-bottom: 80px;
+    }
+
+    p {
+      line-height: 24px;
+    }
+
+    pre {
+      padding: 16px;
+      border-radius: 5px;
+    }
+
+    * {
+      box-sizing: border-box;
+      color: var(--dark);
+      margin: 0;
+    }
+
+    :root {
+      --primary: #3ded97;
+      --secondary: #f8f9ff;
+      --white: #ffffff;
+      --dark: #21243d;
+      --light: #8695a4;
+    }
+  </style>
 </html>
