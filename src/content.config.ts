@@ -1,4 +1,5 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const projectsCollection = defineCollection({
@@ -11,10 +12,10 @@ const projectsCollection = defineCollection({
       subject: z.string(),
       date: z.coerce.date(),
       tags: z.array(z.string()).optional(),
-      hasFull: z.boolean().default(true).optional(),
-      pdfUrl: z.string().url().optional(),
-      repoUrl: z.string().url().optional(),
-      liveUrl: z.string().url().optional(),
+      hasFull: z.boolean().default(true),
+      pdfUrl: z.url().optional(),
+      repoUrl: z.url().optional(),
+      liveUrl: z.url().optional(),
       previewImage: image().optional()
     }),
 });
