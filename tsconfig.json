@@ -5,7 +5,7 @@
   "compilerOptions": {
   "baseUrl": ".",
   "paths": {
-    "@preview/*": ["src/assets/previews/*"]
+    "@preview/*": ["public/covers/*"]
   },
 }
 }
