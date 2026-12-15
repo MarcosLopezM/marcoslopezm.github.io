@@ -10,15 +10,15 @@ tags:
   - SQL
 ---
 
-This article is all about setting up a local PostgreSQL environment, connecting it to DBeaver, and exploring a sample database using `information_schema`.
+This guide walks through installing PostgreSQL and DBeaver on Arch Linux (CachyOS), creating a sample database, and exploring its structure using `information_schema`.
 
 ## Configuring the environment
 
-I am using Arch Linux (CachyOS), so if you are on another distribution, look up the equivalent package manager commands.
+These commands are tailored for Arch Linux (CachyOS). If you are on another distribution, use the equivalent package manager commands for your system.
 
 ## PostgreSQL
 
-Update the system and install PostgreSQL:
+Update your system and install PostgreSQL:
 
 ```bash
 sudo pacman -Syu postgresql
@@ -58,18 +58,18 @@ Verify the new role and its permissions with `\du`:
 sudo -iu postgres psql -c "\du"
 ```
 
-#### Creating a database
+### Creating a database
 
-Because the PostgreSQL role matches your Linux username, you can create the database directly with `createdb`:
+Because the PostgreSQL role matches your Linux username, you can create a new database directly with `createdb`:
 
 ```bash
-createdb sql_challenge
+createdb company_db
 ```
 
-Set a password for your PostgreSQL user (required for tools like DBeaver to connect over TCP/IP):
+Set a password for your PostgreSQL user (required for GUI tools like DBeaver to connect over TCP/IP):
 
 ```bash
-psql -d sql_challenge -c "\password"
+psql -d company_db -c "\password"
 ```
 
 ## DBeaver
@@ -84,7 +84,7 @@ Open DBeaver and create a new PostgreSQL connection with the following settings:
 
 - **Host:** `localhost`
 - **Port:** `5432`
-- **Database:** `sql_challenge`
+- **Database:** `company_db`
 - **Username:** Your Linux username
 - **Password:** The password you set above
 
@@ -95,11 +95,28 @@ Open DBeaver and create a new PostgreSQL connection with the following settings:
 
 </div>
 
-Next, create and populate the tables by running the `day-01/setup.sql` script from the challenge repository. Open the file in DBeaver, link it to the `sql_challenge` connection, and execute it.
+Next, open a new SQL editor linked to your `company_db` connection and run the following script to create and populate a sample `employees` table:
+
+```sql
+CREATE TABLE employees (
+    employee_id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    department VARCHAR(50),
+    salary NUMERIC(10, 2)
+);
+
+INSERT INTO employees (first_name, last_name, department, salary) VALUES
+    ('Alice', 'Chen', 'Engineering', 95000.00),
+    ('Marcus', 'Vance', 'Marketing', 72000.00),
+    ('Elena', 'Rostova', 'Engineering', 105000.00),
+    ('David', 'Kim', 'Sales', 68000.00),
+    ('Priya', 'Patel', 'Product', 88000.00);
+```
 
 ![Executing script to create and populate table](populating.db.day1.jpg)
 
-To verify everything worked, open a new SQL editor and run:
+To verify everything worked, run:
 
 ```sql
 SELECT * FROM employees;
@@ -107,7 +124,12 @@ SELECT * FROM employees;
 
 ![Verifying table creation](running.query.day1.jpg)
 
-## Introduction to SQL
+## Exploring the database with SQL
+
+Once your data is loaded, you can inspect the database structure using `information_schema`—a built-in catalog that describes tables, columns, and data types.
+
+> [!TIP]
+> Exploring `information_schema` is a quick way to understand an unfamiliar database before writing complex queries.
 
 List all tables in the `public` schema:
 
@@ -117,12 +139,11 @@ FROM information_schema.tables
 WHERE table_schema = 'public';
 ```
 
-The `information_schema` is a catalog that describes the structure of a database (tables, columns, and data types).
+| table_name |
+| :--------- |
+| employees  |
 
-> [!TIP]
-> Exploring `information_schema` is a quick way to understand the data a team is working with.
-
-Inspect the columns and data types of a specific table:
+Inspect the columns and data types of the `employees` table:
 
 ```sql
 SELECT column_name, data_type
@@ -131,17 +152,29 @@ WHERE table_schema = 'public'
   AND table_name = 'employees';
 ```
 
-Count the number of rows in a table:
+| column_name | data_type         |
+| :---------- | :---------------- |
+| employee_id | integer           |
+| first_name  | character varying |
+| last_name   | character varying |
+| department  | character varying |
+| salary      | numeric           |
+
+Count the number of rows in the table:
 
 ```sql
 SELECT count(*) AS total_employees
 FROM employees;
 ```
 
-> [!TIP]
-> Use clear, descriptive column aliases so a non-technical reader can immediately understand what the numbers represent.
+| total_employees |
+| :-------------- |
+| 5               |
 
-Count the number of columns in a table:
+> [!TIP]
+> Use clear, descriptive column aliases so anyone reading the output immediately understands what the numbers represent.
+
+Count the number of columns in the table:
 
 ```sql
 SELECT count(*) AS total_columns
@@ -150,7 +183,11 @@ WHERE table_schema = 'public'
   AND table_name = 'employees';
 ```
 
-With PostgreSQL and DBeaver configured and the first dataset loaded, the environment is ready for Day 2's filtering and aggregation exercises.
+| total_columns |
+| :------------ |
+| 5             |
+
+With PostgreSQL and DBeaver running locally and a sample dataset loaded, you have a clean sandbox ready for practicing queries, joins, and schema design.
 
 <style>
 .image-row {
@@ -171,5 +208,16 @@ With PostgreSQL and DBeaver configured and the first dataset loaded, the environ
 .image-row img:last-child {
   width: 38%;
   height: auto;
+}
+
+@media (max-width: 640px) {
+  .image-row {
+    flex-direction: column;
+  }
+
+  .image-row img:first-child,
+  .image-row img:last-child {
+    width: 100%;
+  }
 }
 </style>
