@@ -14,8 +14,10 @@
     "prebuild": "npm run fetch-previews"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
     "@tailwindcss/vite": "^4.3.0",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
+    "remark-github-blockquote-alert": "^2.1.1",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {

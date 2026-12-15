@@ -1,14 +1,14 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-
-import tailwindcss from "@tailwindcss/vite";
+import { unified } from "@astrojs/markdown-remark";
+import { remarkAlert } from "remark-github-blockquote-alert";
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://marcoslopezm.github.io",
-
-  vite: {
-    plugins: [tailwindcss()],
-  },
+  markdown: {
+    processor: unified({
+      remarkPlugins: [remarkAlert]
+    })
+  }
 });
-
