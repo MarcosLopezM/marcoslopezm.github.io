@@ -1,0 +1,237 @@
+---
+import "remark-github-blockquote-alert/alert.css";
+
+import { type CollectionEntry, getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+interface Props {
+  post: CollectionEntry<"blogs">;
+}
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blogs", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { blog: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.date.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="post-container">
+    <a href="/blog" class="back-link">← Back to blog</a>
+
+    <header class="post-header">
+      <div class="metadata">
+        <time datetime={post.data.date.toISOString()}>{formattedDate}</time>
+        {
+          post.data.tags.length > 0 && (
+            <ul class="tags" aria-label="Tags">
+              {post.data.tags.map((tag) => (
+                <li class="tag">{tag}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="subtitle">{post.data.description}</p>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post-container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 96px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 32px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--light);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--dark);
+    }
+  }
+
+  .post-header {
+    margin-bottom: 48px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid color-mix(in srgb, var(--light) 25%, transparent);
+
+    h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin: 14px 0 16px;
+    }
+
+    .subtitle {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--light);
+      margin: 0;
+    }
+  }
+
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.875rem;
+    color: var(--light);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--dark);
+    background-color: color-mix(in srgb, var(--primary) 18%, transparent);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* Markdown content styling */
+  .prose :global(h2) {
+    font-size: 1.6rem;
+    margin: 2.25rem 0 0.85rem;
+  }
+
+  .prose :global(h3) {
+    font-size: 1.25rem;
+    margin: 1.75rem 0 0.65rem;
+  }
+
+  .prose :global(p) {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+  }
+
+  .prose :global(a) {
+    color: var(--dark);
+    text-decoration: underline;
+    text-decoration-color: var(--primary);
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1.25rem 1.5rem;
+    line-height: 1.75;
+  }
+
+  .prose :global(blockquote) {
+    border-left: 3px solid var(--primary);
+    background-color: var(--secondary);
+    padding: 14px 20px;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .prose :global(code:not(pre code)) {
+    background-color: var(--secondary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  .prose :global(pre) {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+  }
+
+  @media screen and (max-width: 600px) {
+    .post-header h1 {
+      font-size: 1.9rem;
+    }
+  }
+</style>
+
+<style is:global>
+  .markdown-alert {
+    padding: 1rem 1.25rem;
+    margin: 1.75rem 0;
+    border-radius: 0.5rem;
+    border-left-width: 4px;
+    border-left-style: solid;
+    /* Subtle outer border so the card separates cleanly from the page */
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-right: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  }
+
+  .markdown-alert-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .markdown-alert p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Per-type background tints */
+  .markdown-alert-note {
+    background-color: color-mix(in srgb, #0969da 8%, transparent);
+  }
+
+  .markdown-alert-tip {
+    background-color: color-mix(in srgb, #1a7f37 8%, transparent);
+  }
+
+  .markdown-alert-important {
+    background-color: color-mix(in srgb, #8250df 8%, transparent);
+  }
+
+  .markdown-alert-warning {
+    background-color: color-mix(in srgb, #9a6700 10%, transparent);
+  }
+
+  .markdown-alert-caution {
+    background-color: color-mix(in srgb, #cf222e 8%, transparent);
+  }
+</style>
