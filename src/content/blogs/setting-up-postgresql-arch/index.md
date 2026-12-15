@@ -1,7 +1,7 @@
 ---
 title: "Setting up PostgreSQL and DBeaver on Arch Linux"
 description: "Install and configure PostgreSQL and DBeaver on Arch/CachyOS, populate a sample database, and run your first SQL queries."
-date: 2026-12-15
+date: 2026-12-06
 tags:
   - PostgreSQL
   - Arch
