@@ -29,7 +29,6 @@ const blogsCollection = defineCollection({
       description: z.string(),
       date: z.coerce.date(),
       tags: z.array(z.string()).default([]),
-      image: image().optional(),
       draft: z.boolean().default(false)
     }),
 });
