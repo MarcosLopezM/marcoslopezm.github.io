@@ -66,5 +66,33 @@ const name = "Marcos López Merino";
       --dark: #21243d;
       --light: #8695a4;
     }
+
+    details {
+      margin: 1.5rem 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--dark);
+      background-color: var(--secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 5px;
+      width: fit-content;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+
+    summary:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--primary) 20%,
+        var(--secondary)
+      );
+    }
+
+    details[open] summary {
+      margin-bottom: 0.75rem;
+    }
   </style>
 </html>
