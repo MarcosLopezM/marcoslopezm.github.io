@@ -4,7 +4,7 @@
 "type": "note"
 "subject": "Notes"
 "date": 2026-06-09
-"tags": ["Group Theory", "Symmetries", "QCD", "PDF"]
+"tags": ["Group Theory", "Symmetries", "QCD"]
 "hasFull": true
 "pdfUrl": "https://marcoslopezm.github.io/SS/full.pdf"
 "previewImage": "@preview/full-notes.webp"

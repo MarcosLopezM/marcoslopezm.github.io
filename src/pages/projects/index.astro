@@ -15,9 +15,11 @@ const items = (await getCollection("projects")).sort(
 );
 
 const cards = items.map((item) => {
-  const isDirectPdf = item.data.type === "note" && Boolean(item.data.pdfUrl);
+  const isNote = item.data.type === "note";
+  const isDirectPdf = isNote && Boolean(item.data.pdfUrl);
   return {
     ...item,
+    isNote,
     isDirectPdf,
     href: isDirectPdf ? item.data.pdfUrl! : `/projects/${item.id}/`,
     isoDate: item.data.date.toISOString().split("T")[0],
@@ -35,6 +37,7 @@ const cards = items.map((item) => {
         cards.map((item) => (
           <a
             class="card"
+            data-type={item.data.type}
             href={item.href}
             target={item.isDirectPdf ? "_blank" : undefined}
             rel={item.isDirectPdf ? "noopener noreferrer" : undefined}
@@ -49,7 +52,30 @@ const cards = items.map((item) => {
             )}
             <div class="body">
               <div class="meta">
-                <span>{item.data.subject}</span>
+                <div class="meta-left">
+                  {item.isNote && (
+                    <svg
+                      class="pdf-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      role="img"
+                      aria-label="PDF note"
+                    >
+                      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <path d="M9 15v-2h1.5a1 1 0 0 1 0 2H9zm0 0v2" />
+                      <path d="M14 13h1a1.5 1.5 0 0 1 0 3h-1v-3z" />
+                    </svg>
+                  )}
+                  <span>{item.data.subject}</span>
+                </div>
                 <time datetime={item.isoDate}>{item.formattedDate}</time>
               </div>
               <h2>
@@ -139,6 +165,22 @@ const cards = items.map((item) => {
     letter-spacing: 0.02em;
     text-transform: none;
     white-space: nowrap;
+  }
+
+  .meta-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge {
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    border-radius: 4px;
   }
 
   h2 {
