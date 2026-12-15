@@ -1,11 +1,33 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import UnderConstruction from "../../components/UnderConstruction.astro";
+import BlogSection from "../../components/BlogSection.astro";
 ---
 
-<BaseLayout title="Blog" description="Various articles">
-  <UnderConstruction
-    title="Blog Coming Soon"
-    message="Articles are currently in the works. Stay tuned!"
-  />
+<BaseLayout
+  title="Blogs"
+  description="Articles and notes on physics, data engineering and software."
+>
+  <main class="blog-index">
+    <h1>Blogs</h1>
+    <BlogSection />
+  </main>
 </BaseLayout>
+
+<style>
+  .blog-index {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  @media screen and (max-width: 600px) {
+    .blog-index {
+      padding: 24px 20px 60px;
+
+      h1 {
+        font-size: 36px;
+        margin-bottom: 40px;
+      }
+    }
+  }
+</style>
